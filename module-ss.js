@@ -1,4 +1,4 @@
-/* dive module: sausagesmash reflex AI v5 (registered on the dive host) */
+/* dive module: sausagesmash reflex AI v12 (registered on the dive host) */
 (function () {
   var G = { on: true, ver: 5, swings: [], points: [], reacts: [], spd: [], log: [] };
   window.__fdGame = G;
@@ -31,15 +31,22 @@
       if (tAvail < need) continue;
       var kind, g, pw;
       if (p.y >= 1.95 && Math.abs(p.z) <= 2.2) { kind = 'smash'; g = 'up'; pw = 1; }
-      else if (p.y >= 1.2) { kind = 'drive'; g = 'up'; pw = 0.85; }
-      else { kind = 'lift'; g = 'clear'; pw = 0.95; }
-      var ax = (oppX >= 0 ? -0.6 : 0.6);
+      else { kind = 'drive'; g = 'up'; pw = 1; }
+      var ax = (oppX >= 0 ? -0.9 : 0.9);
       var c = { use: p, g: g, power: pw, ax: ax, kind: kind, pri: kind === 'smash' ? 0 : (kind === 'drive' ? 1 : 2) };
       if (!best || c.pri < best.pri) best = c;
     }
     if (!best && cands.length) {
+      // late save: latest contact, no reach guarantee
       var p = cands[cands.length - 1];
-      best = { use: p, g: p.y >= 1.2 ? 'up' : 'clear', power: 0.9, ax: (oppX >= 0 ? -0.6 : 0.6), kind: 'save', pri: 3 };
+      best = { use: p, g: 'up', power: 1, ax: (oppX >= 0 ? -0.9 : 0.9), kind: 'save', pri: 3 };
+      var dbg = [];
+      for (var j = 0; j < cands.length && j < 6; j++) {
+        var q = cands[j];
+        var tA = (q.t - B.t) * dtPerBt, nd = dist(pl.x, pl.z, q.x, q.z) / spd + 0.17;
+        dbg.push(q.x.toFixed(1) + ',' + q.z.toFixed(1) + ',y' + q.y.toFixed(1) + ' tA' + tA.toFixed(2) + '>nd' + nd.toFixed(2));
+      }
+      G.log.push('save bt' + B.t.toFixed(2) + ' ty=' + B.type + ' spd=' + spd.toFixed(1) + ' dtPB=' + dtPerBt.toFixed(2) + ' | ' + dbg.join(' / '));
     }
     return best;
   }
@@ -68,7 +75,9 @@
         if (ph === 'serve') {
           if (pl.tgt) pl.tgt = null;
           if (window.INTRO) { try { window.introEnd(); } catch (e) {} }
-          if (B.pos && B.pos.z > 0 && !pl.sw) { try { S0.gesture(0, 'up', 0.3, 0.3); } catch (e) {} }
+          if (B.pos && B.pos.z > 0 && !pl.sw) {
+            try { S0.gesture(0, 'up', 0.3, 0.3); } catch (e) {}
+          }
           lastHitter = -1; plan = null; return;
         }
         if (ph !== 'rally') {
@@ -76,7 +85,7 @@
             lastPt = S0.pts.join('-');
             G.points.push({ pts: lastPt, B: B.live ? null : { x: +B.pos.x.toFixed(1), y: +B.pos.y.toFixed(1), z: +B.pos.z.toFixed(1), ty: B.type, hit: B.hitter }, lastSw: scWatch ? { sc: scWatch.sc, est: scWatch.est, g: scWatch.g, d: scWatch.at ? scWatch.at.d : null } : null });
             scWatch = null; plan = null;
-            G.hud = 'pts ' + lastPt;
+            try { api.hud('DIVE ss ' + lastPt); } catch (e) {}
           }
           if (pl.tgt) pl.tgt = null; lastHitter = -1;
           return;
@@ -89,7 +98,7 @@
             reactT0 = -1;
           }
           lastHitter = 0; plan = null;
-          pl.tgt = [pl.side * (0 - pl.bx0), -pl.side * (3.2 - pl.bz0)];
+          pl.tgt = [pl.side * (0 - pl.bx0), -pl.side * (3.4 - pl.bz0)];
           return;
         }
         if (lastHitter !== 1) {
@@ -104,6 +113,10 @@
           if (plan) {
             plan.ball = B.fireT;
             if (!reacted) { reacted = true; G.reacts.push(+((S0.T - reactT0) * 1000).toFixed(0)); }
+          } else if (G._diagBall !== B.fireT) {
+            G._diagBall = B.fireT;
+            var v = B.vel;
+            G.log.push('nocand bt=' + B.t.toFixed(2) + ' ty=' + B.type + ' vel=' + (v ? [v.vx, v.vy, v.vz].map(function (x) { return +x.toFixed(1); }).join(',') : '?') + ' p=' + B.pos.x.toFixed(1) + ',' + B.pos.z.toFixed(1));
           }
         }
         if (!plan) { if (pl.tgt) pl.tgt = null; return; }

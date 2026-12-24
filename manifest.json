@@ -2,7 +2,18 @@
   "schema": 1,
   "updated": "2026-12-25T00:00:00Z",
   "entries": [
-    { "id": "host", "ver": 1, "file": "host.js", "sha256": "915ae73cbf07ba1b49e9816f3b4551134d5889467fe62739c33e78e59ec2bfb4" },
-    { "id": "ss", "ver": 5, "site": "sausagesmash.com", "file": "module-ss.js", "sha256": "1f85b6a5fd9de9189d992725aea1516c156d3576349cc62a57a26258d9c0299e" }
+    {
+      "id": "host",
+      "ver": 1,
+      "file": "host.js",
+      "sha256": "915ae73cbf07ba1b49e9816f3b4551134d5889467fe62739c33e78e59ec2bfb4"
+    },
+    {
+      "id": "ss",
+      "ver": 5,
+      "site": "sausagesmash.com",
+      "file": "module-ss.js",
+      "sha256": "d3a113ba53c534b337cdcbdff8ae4856683a910f7e939f7ae6bc28efa8960f01"
+    }
   ]
 }
