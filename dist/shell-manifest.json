@@ -5,7 +5,7 @@
   "_locales/zh_TW/messages.json": "0543c2dcd5de8cb6d2dc11a870fc3341c5eddbccac2a88df17a5b8cc8fc15df0",
   "assets/icons-C6bFFSwt.css": "219b43d21cea4dbd1cdeccc6cbb502e06c80970facb19ff27de341d9d78dd3d8",
   "assets/testpanel-CFwl-Lm7.css": "5ed35e12214425c3d7cead18e7075c1e6a505556b360bf533c647cfb98fdb8e1",
-  "background.js": "e984d176135060f4ba4985061e7320bfe84e8c29ef5545def7e313b6dafd9a3d",
+  "background.js": "64782411349bc38f56fd85fea25faad3db7b08dbd18a285b6d4d71e2bb7feedd",
   "brand/logo-horizontal.png": "4e17b291dc3664c2f3e3dcc9317d61f2bccd3d5cb81f8601d22a850190c4daa5",
   "brand/panel-wave.png": "59eae8b30732f704dc0e637d23cb6ace70d48cfae91313301dcf836c6c6eaa36",
   "brand/wave.jpg": "08e0929402cddc11683bcfe069f478a0922fc4c167d9a2de8b3fc3281b5f68df",
@@ -34,6 +34,6 @@
   "theme-init.js": "8a6c95e99ef509a9e50da6d9ad6518bb998a49d7f8e1180cd536bb0d833fa094",
   "welcome.html": "730227409a2876242db14e2ba07d2fe1bbd99a2fc75f936c8e0cf096ff82a865"
  },
- "generatedAt": "2026-12-25T19:20:00+09:00",
- "version": "0.8.6"
+ "generatedAt": "2026-12-25T19:38:00+09:00",
+ "version": "0.8.7"
 }
