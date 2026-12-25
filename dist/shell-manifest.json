@@ -5,7 +5,7 @@
   "_locales/zh_TW/messages.json": "0543c2dcd5de8cb6d2dc11a870fc3341c5eddbccac2a88df17a5b8cc8fc15df0",
   "assets/icons-C6bFFSwt.css": "219b43d21cea4dbd1cdeccc6cbb502e06c80970facb19ff27de341d9d78dd3d8",
   "assets/testpanel-CFwl-Lm7.css": "5ed35e12214425c3d7cead18e7075c1e6a505556b360bf533c647cfb98fdb8e1",
-  "background.js": "7f3615773de6f0e5830721f1b409377e74715bbbb3b58e01e342a0f42d09e882",
+  "background.js": "9e87f2479f84eae32dcff15489e21af21f3c51822fc756a480ef4635526a80bd",
   "brand/logo-horizontal.png": "4e17b291dc3664c2f3e3dcc9317d61f2bccd3d5cb81f8601d22a850190c4daa5",
   "brand/panel-wave.png": "59eae8b30732f704dc0e637d23cb6ace70d48cfae91313301dcf836c6c6eaa36",
   "brand/wave.jpg": "08e0929402cddc11683bcfe069f478a0922fc4c167d9a2de8b3fc3281b5f68df",
@@ -26,7 +26,7 @@
   "chunks/zh_TW-D4HWmw5l.js": "e9bfd36e70115effce5709fd31ce7cb457c8624b654b7421fe2822f065b9e8b3",
   "icon-128.png": "bb82abc442f7808d9511e411fc1ddec4c469a8c0e5109106e9c0833efa86278f",
   "icon-32.png": "9bd7b5dc38d53e00e4e79e1dfedbbb69afc82b559c45b9687546d1e22940b246",
-  "manifest.json": "0b55f587eeed2cb605fd29af98365f1519b9ec460e940cc67a3a4e8d7dc600f9",
+  "manifest.json": "676d8c9c830fedeb8c21ff11b6554ef9ca555c93c702aa922726abd7e1370bcb",
   "offscreen.html": "8019e2bb5e3f39d248ee5b81b639f0d8cdc3775b807a093200a2dd58abc26b2b",
   "options.html": "6dc92dec9fbc9114478c745ee5ae9f5e494a0ccef4b70ebff3c468e070aa29c3",
   "permission.html": "ef654d29885cb75bddc692b2b05407bd7d2e0565f8eea84ecdd63c876140fe5d",
@@ -35,6 +35,6 @@
   "theme-init.js": "8a6c95e99ef509a9e50da6d9ad6518bb998a49d7f8e1180cd536bb0d833fa094",
   "welcome.html": "730227409a2876242db14e2ba07d2fe1bbd99a2fc75f936c8e0cf096ff82a865"
  },
- "generatedAt": "2026-12-25T22:15:00+09:00",
- "version": "0.9.1"
+ "generatedAt": "2026-12-25T22:36:00+09:00",
+ "version": "0.9.2"
 }
