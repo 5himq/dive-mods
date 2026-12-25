@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "0.9.5",
+ "version": "0.9.6",
  "files": [
   {
    "path": "_locales/en/messages.json",
@@ -24,7 +24,7 @@
   },
   {
    "path": "background.js",
-   "sha256": "02ebb79f953d9279d21c703f91d01b3b571174996d4f36b9c5a44bba80ed7f83"
+   "sha256": "ed03c56d996fc025adacfbe74cc737dc18a34e2e58cfd83476b47b906a2596f3"
   },
   {
    "path": "brand/logo-horizontal.png",
@@ -104,7 +104,7 @@
   },
   {
    "path": "manifest.json",
-   "sha256": "595085865ae48ca37da77b93ab29edc52e3f7b2747d61753ffd0e4994bca8041"
+   "sha256": "296112f19b724d604d3110546d311a1cd933c0c50f3cc66d5c6d42c93bb67783"
   },
   {
    "path": "offscreen.html",
