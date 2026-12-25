@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated": "2026-12-25T00:00:00Z",
+  "updated": "2026-12-26T05:20:00Z",
   "entries": [
     {
       "id": "host",
-      "ver": 1,
+      "ver": 2,
       "file": "host.js",
-      "sha256": "915ae73cbf07ba1b49e9816f3b4551134d5889467fe62739c33e78e59ec2bfb4"
+      "sha256": "4aa091d6a59c7760848a674045e27a83ef5d626c345197263c5e42940227cae5"
     },
     {
       "id": "ss",

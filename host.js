@@ -1,11 +1,32 @@
-/* dive host - generic MAIN-world reflex host (site-agnostic) */
+/* dive host - generic MAIN-world reflex host v2 (site-agnostic).
+   v2: input goes through the extension's trusted bridge when one answers the
+   handshake (real browser input via the debugger); the DOM synthetic path
+   stays as the fallback when no bridge is present. */
 (function () {
   if (window.__dive) return;
   var mods = [];
   function now() { return performance.now(); }
+  var trusted = false, helloTries = 0;
+  function sayHello() {
+    try { window.postMessage({ __diveIn: 1, type: 'hello' }, '*'); } catch (e) {}
+    if (!trusted && ++helloTries < 10) setTimeout(sayHello, 1000);
+  }
+  sayHello();
+  window.addEventListener('message', function (e) {
+    if (e.source !== window) return;
+    var d = e.data;
+    if (!d || d.__diveInAck !== 1) return;
+    if (d.type === 'hello-ack') trusted = true;
+  });
+  function sendTrusted(cmd) {
+    var seq = ++sendTrusted.seq;
+    try { window.postMessage({ __diveIn: 1, type: 'cmd', seq: seq, cmd: cmd }, '*'); } catch (e) {}
+  }
+  sendTrusted.seq = 0;
   var api = {
     now: now,
     key: function (code, down) {
+      if (trusted) return sendTrusted({ k: 'key', code: code, down: down !== false });
       try {
         document.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', {
           code: code, key: code.length === 4 ? code.slice(3).toLowerCase() : code,
@@ -15,10 +36,31 @@
     },
     tap: function (code) { api.key(code, true); api.key(code, false); },
     mouse: function (x, y, type) {
+      var t = type || 'click';
+      if (trusted) {
+        var cmd = t === 'click' ? { k: 'click', x: x, y: y }
+          : t === 'down' ? { k: 'mousedown', x: x, y: y }
+          : t === 'up' ? { k: 'mouseup', x: x, y: y }
+          : { k: 'mousemove', x: x, y: y };
+        return sendTrusted(cmd);
+      }
       try {
-        var t = type || 'click';
-        var ev = new MouseEvent(t, { clientX: x, clientY: y, bubbles: true, cancelable: true, view: window });
+        var ev = new MouseEvent(t === 'down' ? 'mousedown' : t === 'up' ? 'mouseup' : t, { clientX: x, clientY: y, bubbles: true, cancelable: true, view: window });
         (t === 'move' ? document : document.elementFromPoint(x, y) || document).dispatchEvent(ev);
+      } catch (e) {}
+    },
+    // A pressed drag between two points (trusted: one debugger drag; DOM: press, moves, release)
+    drag: function (x1, y1, x2, y2, ms) {
+      if (trusted) return sendTrusted({ k: 'drag', x: x1, y: y1, x2: x2, y2: y2, ms: ms || 120 });
+      try {
+        var ev = new MouseEvent('mousedown', { clientX: x1, clientY: y1, bubbles: true, cancelable: true, view: window });
+        document.dispatchEvent(ev);
+        var steps = 6;
+        for (var i = 1; i <= steps; i++) {
+          var x = Math.round(x1 + ((x2 - x1) * i) / steps), y = Math.round(y1 + ((y2 - y1) * i) / steps);
+          document.dispatchEvent(new MouseEvent('mousemove', { clientX: x, clientY: y, bubbles: true, cancelable: true, view: window }));
+        }
+        document.dispatchEvent(new MouseEvent('mouseup', { clientX: x2, clientY: y2, bubbles: true, cancelable: true, view: window }));
       } catch (e) {}
     },
     waitFor: function (get, cb, timeoutMs) {
@@ -61,5 +103,5 @@
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
-  window.__dive = { register: register, api: api, mods: mods, ver: 1 };
+  window.__dive = { register: register, api: api, mods: mods, ver: 2 };
 })();
