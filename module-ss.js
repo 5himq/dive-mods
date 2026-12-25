@@ -1,6 +1,6 @@
 /* dive module: sausagesmash reflex AI v12 (registered on the dive host) */
 (function () {
-  var G = { on: true, ver: 5, swings: [], points: [], reacts: [], spd: [], log: [] };
+  var G = { on: false, ver: 6, swings: [], points: [], reacts: [], spd: [], log: [] };
   window.__fdGame = G;
   var IDEAL = 0.12;
   var dtPerBt = 1, lastT = -1, lastBt = -1, lastPt = '';
@@ -53,7 +53,7 @@
   function register(host) {
     var api = host.api;
     host.register({
-      id: 'ss', ver: 5,
+      id: 'ss', ver: 6,
       frame: function (dt) {
         var S0 = S(); if (!S0 || !S0.P || !S0.P[0] || !S0.B) return;
         var B = S0.B, pl = S0.P[0], ph = S0.phase;

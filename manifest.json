@@ -10,10 +10,10 @@
     },
     {
       "id": "ss",
-      "ver": 5,
+      "ver": 6,
       "site": "sausagesmash.com",
       "file": "module-ss.js",
-      "sha256": "d3a113ba53c534b337cdcbdff8ae4856683a910f7e939f7ae6bc28efa8960f01"
+      "sha256": "bbbc45e28c97065840064ffc19981d0af247264ca4764f23d078189493e29203"
     }
   ]
 }
