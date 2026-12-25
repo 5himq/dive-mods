@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "0.9.9",
+ "version": "0.9.10",
  "files": [
   {
    "path": "_locales/en/messages.json",
@@ -116,7 +116,7 @@
   },
   {
    "path": "manifest.json",
-   "sha256": "afd20d85729ec806e4735a790cc2a3084208ae2ededb8085db98f4cb37de3ead"
+   "sha256": "6fe181117e44827c39ab0c341c252864a1644e0a8235a389a56fe1cea6763a10"
   },
   {
    "path": "offscreen.html",
