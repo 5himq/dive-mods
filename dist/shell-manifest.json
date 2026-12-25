@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "0.9.8",
+ "version": "0.9.9",
  "files": [
   {
    "path": "_locales/en/messages.json",
@@ -24,7 +24,7 @@
   },
   {
    "path": "background.js",
-   "sha256": "1ac31b5115070788d30e8979e0336a241dafc8c5148e717d1ee40fd979b53d4b"
+   "sha256": "f5e968ffe0661ed9369d2cfe3258e0b447f47e16a01a5d200faecb58b48ca474"
   },
   {
    "path": "brand/logo-horizontal.png",
@@ -41,6 +41,10 @@
   {
    "path": "chunks/BrowserFeaturesCard-CG6LTqaq.js",
    "sha256": "e980719a0c8b00486772bd17cc10f10fe48ba04289d69bd9161c9330192efb96"
+  },
+  {
+   "path": "chunks/BrowserFeaturesCard-LjJ7aSNZ.js",
+   "sha256": "64ea8b8d4b9dfeab13f91da3188a65cb2793d627e4cb28d31b86ddd64518006e"
   },
   {
    "path": "chunks/_virtual_wxt-html-plugins-P2Xu9kJm.js",
@@ -67,6 +71,10 @@
    "sha256": "568ebb57dc180ff81c290dcf0cb9156bf19acbb43d0d381255685547680c2d7c"
   },
   {
+   "path": "chunks/options-1ZHiPwLz.js",
+   "sha256": "31351392aea0294e2be163faa2a5d0e6d7ccab3c33c7095dd1fa0ad9f77672dc"
+  },
+  {
    "path": "chunks/options-CcJ1kRmO.js",
    "sha256": "6887cc93da47c17aa019f5ed688ae4ca512f5c1716ca5cb3dc17ff32037c50e4"
   },
@@ -81,6 +89,10 @@
   {
    "path": "chunks/testpanel-BzTZqlv2.js",
    "sha256": "f4e7fad0060b5564860d2d888aba84f7553acd773723cb60838d3d01a6fe77c2"
+  },
+  {
+   "path": "chunks/welcome-BxSqwmGr.js",
+   "sha256": "b1c76b12b02b8cb0bac9757fe99b8af32c2fa21a69544befb33702180114f8e0"
   },
   {
    "path": "chunks/welcome-fxr30DES.js",
@@ -104,7 +116,7 @@
   },
   {
    "path": "manifest.json",
-   "sha256": "daae1d8365ccaa49a83a112aca8d5c303ee5b62a8a7fd6142293b22ca8d62ff5"
+   "sha256": "afd20d85729ec806e4735a790cc2a3084208ae2ededb8085db98f4cb37de3ead"
   },
   {
    "path": "offscreen.html",
@@ -112,7 +124,7 @@
   },
   {
    "path": "options.html",
-   "sha256": "6dc92dec9fbc9114478c745ee5ae9f5e494a0ccef4b70ebff3c468e070aa29c3"
+   "sha256": "8feed2c786d6fbc2ba42c149d52a564d3f5f2a3fc497c8c438c6ece2f8c1ed44"
   },
   {
    "path": "permission.html",
@@ -132,7 +144,7 @@
   },
   {
    "path": "welcome.html",
-   "sha256": "730227409a2876242db14e2ba07d2fe1bbd99a2fc75f936c8e0cf096ff82a865"
+   "sha256": "0d317633ca730afa117c525d71937f956465b46328c5e40a13ab6ac7a3d95e37"
   }
  ]
 }
